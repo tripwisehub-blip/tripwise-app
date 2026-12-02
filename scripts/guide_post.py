@@ -28,10 +28,7 @@ today = datetime.date.today()
 if os.path.exists(STATE) and open(STATE).read().strip() == today.isoformat():
     print("Already posted today")
     raise SystemExit
-hour = datetime.datetime.now(datetime.timezone.utc).hour
-if not 4 <= hour < 11:
-    print("Not the morning run")
-    raise SystemExit
+# 02.12.2026: no hour gate - GitHub throttles the schedule (often 1 run a day), so post at the first run of the day.
 
 guides = json.load(open("scripts/blog_guides.json", encoding="utf-8"))
 guides = [g for g in guides if g.get("slug")][::-1]
