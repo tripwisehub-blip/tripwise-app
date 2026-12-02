@@ -34,9 +34,7 @@ today = datetime.date.today()
 if os.path.exists(STATE) and open(STATE).read().strip() == today.isoformat():
     print("Already posted today")
     raise SystemExit
-if datetime.datetime.now(datetime.timezone.utc).hour < 11:  # midday run; the morning run posts the guide of the day
-    print("Too early")
-    raise SystemExit
+# 02.12.2026: no hour gate - GitHub throttles the schedule (often 1 run a day), so post at the first run of the day.
 
 prices = json.load(open("data/prices.json"))
 names = prices.get("names") or {}
