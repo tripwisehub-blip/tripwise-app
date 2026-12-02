@@ -313,11 +313,11 @@ def main():
 
     for old in sorted(glob.glob(OUT_DIR + "/*.mp4"))[:-3] + sorted(glob.glob(OUT_DIR + "/*.jpg"))[:-3]:
         os.remove(old)
-    lines = ["Cheap flights from %s this week ✈️" % city, ""]
+    lines = ["Cheap flights from %s from €%d return ✈️ deals of %d %s" % (city, round(deals[0]["p"]), today.day, today.strftime("%B %Y")), "The 3 cheapest round trips from %s we found today (real fares per person):" % city, ""]
     for i, t in enumerate(deals):
         lines.append("%s %s — €%d return (%s)" % (["🥇", "🥈", "🥉"][i], nm(t["d"]), round(t["p"]), span(t["dep"], t["ret"])))
-    lines += ["", "Fresh deals every day 👉 link in bio / Telegram @tripwise_deals",
-              "", "#cheapflights #travel #traveltips #%s #budgettravel #travelhacks" % city.lower()]
+    lines += ["", "Fares change fast: book via the link in bio or @tripwise_deals on Telegram",
+              "", "#cheapflights #cheapflightsfrom%s #%s #budgettravel #traveltips #travelhacks" % (city.lower().replace(" ", ""), city.lower().replace(" ", ""))]
     meta = {"date": today.isoformat(), "file": out.replace("blog/", ""), "cover": "videos/%s.jpg" % today.isoformat(),
             "title": "Cheap flights from %s from €%d ✈️ #shorts" % (city, round(deals[0]["p"])),
             "caption": "\n".join(lines), "posted": False}
