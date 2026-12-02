@@ -3,6 +3,8 @@ name: Update prices
 on:
   schedule:
     - cron: "23 */6 * * *"
+    - cron: "41 8 * * *"
+    - cron: "47 17 * * *"
   workflow_dispatch:
 
 permissions:
