@@ -80,6 +80,7 @@ CTA = (f'<div class="pass"><div class="m"><h2>Ask the travel bot</h2><p>Tell it 
 
 # Country, city label and Wikipedia photo title for each guide (index layout and hero images)
 META = {
+    "cheap-flights-index-december-2026": ("Travel tips", "Flights Index", "Airbus A320 family"),
     "tallinn-on-a-budget": ("Estonia", "Tallinn", "Tallinn"),
     "tallinn-airport-to-city": ("Estonia", "Tallinn Airport", "Lennart Meri Tallinn Airport"),
     "tallinn-to-helsinki": ("Estonia", "Tallinn – Helsinki ferry", "MS Megastar"),
