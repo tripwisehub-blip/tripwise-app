@@ -815,5 +815,5 @@ with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
             "".join(f"<url><loc>{u}</loc><lastmod>{datetime.date.today().isoformat()}</lastmod></url>" + NL + "" for u in urls) + "</urlset>" + NL + "")
 items = "".join(f"<item><title>{html.escape(g['title'])}</title><link>{BASE}{g['slug']}.html</link><guid>{BASE}{g['slug']}.html</guid><description>{html.escape(g['desc'])}</description></item>" for g in GUIDES)
 with open(os.path.join(OUT, "feed.xml"), "w", encoding="utf-8") as f:
-    f.write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Tripwise Guides</title><link>{BASE}</link><description>Practical, budget-friendly travel guides</description>{items}</channel></rss>')
+    f.write(f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Tripwise Guides</title><link>{BASE}</link><atom:link href="{BASE}feed.xml" rel="self" type="application/rss+xml"/><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/><description>Practical, budget-friendly travel guides</description>{items}</channel></rss>')
 print(sorted(os.listdir(OUT)))
